@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>¿Quieres ser mi San Valentín? ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #ff9a9e 0%, #fecfef 100%);
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      overflow: hidden;
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 9.5vw, 3.6rem);
+      color: #c0392b;
+      text-align: center;
+      text-shadow: 2px 2px 0 #fff7, 4px 4px 0 #ffd1d1;
+      margin: 0 0 2.5rem 0;
+      line-height: 1.15;
+      z-index: 5;
+      animation: latir 1.4s infinite alternate;
+    }
+
+    .container-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.8rem;
+      width: 100%;
+      max-width: 360px;
+      z-index: 10;
+      position: relative;
+    }
+
+    button {
+      font-size: clamp(1.5rem, 6.5vw, 2.1rem);
+      font-weight: bold;
+      padding: 1.1rem 3rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      width: 90%;
+      max-width: 320px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    #btn-si {
+      background: #e63946;
+      color: white;
+    }
+
+    #btn-si:active {
+      transform: scale(1.08);
+      background: #d00000;
+    }
+
+    #btn-no {
+      background: #636e72;
+      color: white;
+      transition: all 0.4s ease;
+    }
+
+    #btn-no:active {
+      background: #4b5e6d;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      animation: flotar linear forwards;
+    }
+
+    @keyframes latir {
+      from { transform: scale(1); }
+      to   { transform: scale(1.07); }
+    }
+
+    @keyframes flotar {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-120vh) rotate(25deg); opacity: 0; }
+    }
+
+    @media (min-width: 500px) {
+      .container-buttons { gap: 4rem; }
+      h1 { margin-bottom: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+
+  <div class="container-buttons">
+    <button id="btn-si">SÍ 😍</button>
+    <button id="btn-no">No... 😔</button>
+  </div>
+
+  <script>
+    const btnNo = document.getElementById('btn-no');
+    const btnSi = document.getElementById('btn-si');
+    let scale = 1;
+    let intentos = 0;
+
+    const frases = [
+      "¿segura? ",
+      "ayyyy... 💔",
+      "ya dime que si",
+      "ananeee",
+      "seguraaaaa??",
+      "ya casi no cabe el no eh",
+      "Te está ganando el ego",
+      "Última advertencia...",
+      "Solo queda el SÍ 😈"
+    ];
+
+    btnNo.addEventListener('click', (e) => {
+      e.preventDefault();
+      intentos++;
+      scale += 0.38;
+
+      btnNo.style.transform = `scale(${scale})`;
+      btnNo.style.padding = `${1.1 + (scale-1)*1.8}rem ${3 + (scale-1)*2.5}rem`;
+      btnNo.style.fontSize = `${1.5 + (scale-1)*0.9}rem`;
+
+      if (intentos <= frases.length) {
+        btnNo.textContent = frases[intentos - 1];
+      }
+
+      if (scale > 4.2) {
+        btnNo.style.opacity = "0.25";
+        btnNo.style.pointerEvents = "none";
+        btnNo.textContent = "Ya ni se ve... 😭";
+      }
+
+      crearCorazon();
+    });
+
+    btnSi.addEventListener('click', () => {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:center;
+          background: linear-gradient(135deg, #ffdda9, #ff9ec1);
+          color:#c0392b;
+          text-align:center;
+          padding:20px;
+          overflow:hidden;
+        ">
+          <h1 style="font-size: clamp(3.8rem, 15vw, 6.5rem); margin:0; z-index:10;">
+            graciaassss❤️❤️❤️
+          </h1>
+          <p style="font-size: clamp(1.6rem, 6vw, 2.5rem); margin:1.5rem 0; z-index:10;">
+            de todas formas ya eras mía antes que abrieras esto😘
+          </p>
+          <div style="font-size: clamp(5rem, 20vw, 9rem); margin:1rem 0; z-index:10;">
+            💖💕💞💗💓
+          </div>
+        </div>
+      `;
+      setInterval(crearCorazonGrande, 350);
+    });
+
+    function crearCorazon() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['❤️','💖','💕','💗','💓','💘'][Math.floor(Math.random()*6)];
+
+      // Posición inicial más abajo para que se vea al generarse
+      const startY = Math.random() * 40 + 30; // entre 30% y 70% de la altura
+      heart.style.bottom = startY + 'vh';     // empieza desde abajo
+      heart.style.left = (Math.random() * 90 + 5) + '%';
+      
+      // Duración variable
+      const duracion = Math.random() * 4 + 5; // 5 a 9 segundos
+      heart.style.animationDuration = duracion + 's';
+      
+      // Rotación y movimiento lateral ligero
+      const rotacion = Math.random() * 40 - 20;
+      heart.style.transform = `rotate(${rotacion}deg)`;
+      
+      document.body.appendChild(heart);
+
+      // Eliminar después de terminar animación
+      setTimeout(() => heart.remove(), (duracion + 1) * 1000);
+    }
+
+    function crearCorazonGrande() {
+      const h = document.createElement('div');
+      h.textContent = ['💞','💗','💓','❤️','💖'][Math.floor(Math.random()*5)];
+      h.style.position = 'absolute';
+      h.style.fontSize = (Math.random()*60 + 50) + 'px';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.top = '-80px';
+      h.style.pointerEvents = 'none';
+      h.style.opacity = 0.8;
+      h.style.animation = 'caerGrande 6s linear forwards';
+      h.style.zIndex = '2';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 7000);
+    }
+
+    // Corazones decorativos suaves al cargar
+    setInterval(crearCorazon, 1800);
+  </script>
+
+  <style>
+    @keyframes caerGrande {
+      to {
+        transform: translateY(140vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+
+</body>
+</html>
